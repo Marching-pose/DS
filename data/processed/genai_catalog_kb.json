@@ -4,7 +4,7 @@
   "kebijakan_data": {
     "data_primer_riil": "149 transaksi nyata UMKM (3 Jan 2025 - 11 Jul 2026), Total Omzet Rp 333.231.000",
     "data_simulasi_sintetis": "6.000 transaksi sintetis (1 Jan 2015 - 29 Nov 2026) berkalibrasi inflasi RI & COVID-19; TIDAK boleh diklaim sebagai catatan pembukuan nyata UMKM.",
-    "sumber_faq": "data/data_2.csv (127 baris FAQ & Intent Chatbot)"
+    "sumber_faq": "data/processed/data_faq.csv (127 baris FAQ & Intent Chatbot)"
   },
   "ringkasan_bisnis_riil": {
     "omzet_total_rp": 333231000,
