@@ -15,7 +15,7 @@
 | **Bahasa & Notebook** | Python 3.12+, Jupyter Notebook (`nbformat`) | Eksplorasi data, analisis statistik, dan dokumentasi eksperimen di [notebook.ipynb](notebook.ipynb) |
 | **Pengolahan Data** | `pandas`, `numpy`, `openpyxl` | Pembacaan dan ekspor `.xlsx`/`.csv`, pembersihan teks/tanggal, agregasi EDA & RFM, serta *feature engineering* |
 | **Visualisasi (Notebook)** | `matplotlib`, `seaborn` | Grafik pendukung jawaban PB1–PB4, Confusion Matrix, dan kurva evaluasi peramalan |
-| **Dasbor Interaktif** | `streamlit` (>=1.57), `plotly` | Aplikasi dasbor 6 tab interaktif, multi-filter, unggah file `.csv`/`.xlsx`, dan mode `?embed=true` untuk `<iframe>` |
+| **Dasbor Interaktif** | `streamlit` (>=1.57), `plotly` | Aplikasi dasbor 8 halaman dengan navigasi sidebar, multi-filter, unggah file `.csv`/`.xlsx`, dan mode `?embed=true` untuk `<iframe>` |
 | **Machine Learning** | `scikit-learn` | `Pipeline`, `ColumnTransformer`, `OneHotEncoder`, `LogisticRegression`, `RandomForestClassifier`, `Ridge`, `RandomForestRegressor`, dan metrik evaluasi |
 | **Serialisasi & Handoff** | `joblib`, JSON, CSV | Penyimpanan model (`models/*.joblib`), modul inferensi API ([models/predict.py](models/predict.py)), *knowledge base* chatbot (`genai_catalog_kb.json`), dan dataset olahan (`data/processed/*`) |
 | **Deployment Dasbor** | Streamlit Community Cloud | Hosting publik dasbor ([url.txt](url.txt)) untuk integrasi ke aplikasi web tim Full-Stack |
@@ -34,14 +34,14 @@
 - [x] **Pemeriksaan ketepatan data:** Validasi matematis pada 6.149 baris, rentang waktu, dan pemisahan data riil vs simulasi di Bab 9.
 
 ### B. Dasbor Pemantauan Bisnis
-- [x] **Dasbor interaktif:** Dibangun dengan Streamlit dan Plotly di [dashboard/dashboard.py](dashboard/dashboard.py) (6 tab).
+- [x] **Dasbor interaktif:** Dibangun dengan Streamlit dan Plotly di [dashboard/dashboard.py](dashboard/dashboard.py) (8 halaman navigasi sidebar).
 - [x] **Indikator bisnis dan filter:** 5 KPI utama (Total Omzet, Total Pesanan, Unit Terjual, AOV, Repeat Order Rate) serta filter lingkup data, kalender tanggal, kategori produk, wilayah, dan segmen pelanggan.
 - [x] **Pembaruan data:** Fitur `st.file_uploader` di sidebar mendukung unggahan `.csv` maupun `.xlsx` (termasuk sheet `Data_Mentah_Pesanan`) dengan perhitungan otomatis `Total_Harga`.
 - [x] **Prioritas data primer UMKM:** Tampilan default menampilkan 149 data riil UMKM, dilengkapi pilihan berpindah lingkup data dan catatan transparansi saat membuka data simulasi 2015–2026.
 - [x] **Integrasi dasbor ke aplikasi web (tim Full-Stack):** Mode `?embed=true`, potongan kode `<iframe>`, dan deployment Streamlit Cloud ([url.txt](url.txt)) telah diintegrasikan ke aplikasi web tim Full-Stack.
 
 ### C. Penyediaan Data untuk Model AI
-- [x] **Format data dan dokumentasi batasan data simulasi (tim Gen AI):** Tersedia [data/processed/data_faq.csv](data/processed/data_faq.csv) (127 baris, 4 kelas `intent`, label `status` validasi) dan [data/processed/genai_catalog_kb.json](data/processed/genai_catalog_kb.json), disertai penjelasan batasan data simulasi di [notebook.ipynb](notebook.ipynb), Tab 4 dasbor, dan Bab 4 README.
+- [x] **Format data dan dokumentasi batasan data simulasi (tim Gen AI):** Tersedia [data/processed/data_faq.csv](data/processed/data_faq.csv) (127 baris, 4 kelas `intent`, label `status` validasi) dan [data/processed/genai_catalog_kb.json](data/processed/genai_catalog_kb.json), disertai penjelasan batasan data simulasi di [notebook.ipynb](notebook.ipynb), halaman Makro & Inflasi (PB4) dasbor, dan Bab 4 README.
 - [x] **Pelabelan dan *feature engineering*:** Fitur waktu siklis Sin/Cos, indikator musim puncak Juni–Agustus (`Is_Peak_Season`), indikator pandemi (`Is_Covid`), lag waktu (`Lag_1_Unit`, `Lag_2_Unit`, `Lag_12_Unit`, `Rolling_3M_Unit`), target biner `Is_High_Priority`, serta label `intent` dan `status` FAQ.
 - [x] **Kamus data (*Data Dictionary*):** 34 kolom transaksi, fitur ML, dan FAQ terdokumentasi di [data/processed/data_dictionary.csv](data/processed/data_dictionary.csv), Bab 7 README, dan Bagian 8 [notebook.ipynb](notebook.ipynb).
 - [x] **Pembagian data train/test bebas *data leakage*:** *Time-Series Split* 80:20 kronologis untuk peramalan serta *Stratified Split* 80:20 untuk klasifikasi prioritas dan intent FAQ; seluruh fitur lag memakai `shift >= 1` dan encoder hanya di-`fit` pada data latih.
@@ -51,7 +51,6 @@
 - [x] **Evaluasi pengaruh *feature engineering* (Before vs After FE):** Pada klasifikasi, F1-Score naik dari 0,0000 ke 0,9429 (Accuracy 99,67%). Pada peramalan, Ridge R² naik dari -0,2935 ke +0,6118 (MAE turun 37,4%), dan Random Forest R² naik ke +0,6962.
 - [x] **Pengujian pada data test:** Dievaluasi dengan Accuracy, Precision, Recall, F1-Score, Confusion Matrix, MAE, RMSE, MAPE, dan R² Score.
 - [x] **Perbandingan model dan keterbatasannya:** Perbandingan model linier vs ensemble pohon, keterbatasan ekstrapolasi pohon keputusan, dan batasan data sintetis dibahas di Bagian 11 notebook dan Bab 8 README.
-- [x] **Integrasi prediksi ke aplikasi web (tim Full-Stack):** File `.joblib`, modul [models/predict.py](models/predict.py), dan Tab 6 dasbor telah teruji dan diintegrasikan ke aplikasi web tim Full-Stack.
 
 ---
 
@@ -118,7 +117,8 @@ Marching-Pose-DS/
 ├── .streamlit/
 │   └── config.toml                          # Konfigurasi tema gelap Streamlit
 ├── dashboard/
-│   ├── dashboard.py                         # Aplikasi dasbor Streamlit (6 tab + mode ?embed=true)
+│   ├── dashboard.py                         # Aplikasi dasbor Streamlit (8 halaman navigasi sidebar + mode ?embed=true)
+│   ├── logo.jpg                             # Logo resmi UMKM Marching Pose untuk sidebar dasbor
 │   └── main_data.csv                        # Dataset bersih hasil Data Wrangling (6.149 baris)
 ├── data/
 │   ├── raw/
@@ -279,4 +279,4 @@ Berkas [dashboard/main_data.csv](dashboard/main_data.csv) (6.149 baris bersih), 
 pip install -r requirements.txt
 streamlit run dashboard/dashboard.py
 ```
-Dasbor berjalan di `http://localhost:8501` dengan 6 tab interaktif (PB1 Portofolio Produk, PB2 Tren & Musiman, PB3 Segmen & 7 Wilayah, PB4 Makro/COVID-19/Inflasi, RFM & Rekomendasi, dan Prediksi AI) serta fitur unggah file pembaruan (`.csv` / `.xlsx`) di sidebar.
+Dasbor berjalan di `http://localhost:8501` dengan 8 halaman navigasi sidebar (Ringkasan Bisnis, Portofolio Produk PB1, Tren & Musiman PB2, Segmen & Wilayah PB3, Makro & Inflasi PB4, RFM & Rekomendasi, Prediksi Machine Learning, serta Informasi Dataset & Tim) dan fitur unggah file pembaruan (`.csv` / `.xlsx`) di sidebar.
